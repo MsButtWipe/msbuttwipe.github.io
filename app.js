@@ -7,7 +7,7 @@ const file = (p, d) => d.file.replace("{v}", p.version);
 const link = (p, d) => `https://github.com/${p.repo}/releases/download/v${encodeURIComponent(p.version)}/${encodeURIComponent(file(p, d))}`;
 const items = list => list.map(s => `<li>${esc(s)}</li>`).join("");
 
-const icon = p => `<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[p.icon] || ICONS.wrench}</svg>`;
+const icon = p => p.image ? `<img class="icon" src="${esc(p.image)}" alt="" width="256" height="256">` : `<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[p.icon] || ICONS.wrench}</svg>`;
 
 const card = p => `<li><a href="#${p.id}">${icon(p)}<div><h3>${esc(p.name)}</h3><span>${esc(status(p))}</span></div></a></li>`;
 

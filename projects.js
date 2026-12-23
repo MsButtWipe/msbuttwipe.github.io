@@ -10,7 +10,8 @@
 // When a newer release has the same files, the buttons move to it by themselves.
 // version is what visitors get if GitHub can't be asked, so update it now and then.
 
-// icon is the name of a drawing in icons.js.
+// image is the project's own icon, a file in the icons folder.
+// Without one, icon picks a drawing from icons.js by name.
 
 // Categories show on the home page in this order. Add a new name here to add one.
 // A category with no projects stays hidden.
@@ -28,7 +29,7 @@ const INTRO = {
 const PROJECTS = [
   {
     id: "super-mario-bros",
-    icon: "bricks",
+    image: "icons/super-mario-bros.png",
     name: "Super Mario Bros Definitive Edition",
     category: "Definitive Editions",
     repo: "MsButtWipe/Super-Mario-Bros-Definitive-Edition",

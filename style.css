@@ -26,8 +26,10 @@ main{padding-bottom:56px}
 .cards a:hover{background:var(--line)}
 .cards h3{font-size:17px;line-height:1.25;margin:0 0 4px}.cards span{font-size:14px;color:var(--soft)}
 .icon{flex:none;width:56px;height:auto;display:block;--i:var(--ink);--c:var(--card)}
-.cards li:nth-child(odd) .icon{transform:rotate(-5deg)}.cards li:nth-child(even) .icon{transform:rotate(4deg)}
+.cards li:nth-child(odd) svg.icon{transform:rotate(-5deg)}.cards li:nth-child(even) svg.icon{transform:rotate(4deg)}
 .hero .icon{--c:var(--bg)}
+img.icon.icon{width:64px;transform:none;image-rendering:pixelated}
+.hero.small img.icon.icon{width:96px;transform:none}
 .a{fill:var(--i)}.b{fill:var(--tint)}.c{fill:var(--c)}.l,.cl{fill:none;stroke:var(--i);stroke-width:2.500;stroke-linecap:round}.cl{stroke:var(--c);stroke-width:3}
 h1{font-size:34px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
 h2{font-size:26px;line-height:1.2;margin:40px 0 6px}
@@ -45,5 +47,5 @@ a{color:var(--ink)}
 .dl a:hover{text-decoration:underline}.dl div,.dl span{font-size:15px}.dl div{color:var(--soft)}.dl b{font-size:17px}
 main ol,main ul:not([class]){padding-left:1.3em;margin:0;max-width:75ch}main ul:not([class]) li+li{margin-top:4px}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:14px}footer p{margin-block:0}
-@media(max-width:600px){.hero .wrap{gap:12px}.hero:not(.small) .wrap{padding-block:20px 0}.hero.small .icon{width:68px}}
+@media(max-width:600px){.hero .wrap{gap:12px}.hero:not(.small) .wrap{padding-block:20px 0}.hero.small .icon{width:68px}.hero.small img.icon.icon{width:64px}}
 @media(prefers-reduced-motion:no-preference){.cards a{transition:background .1s}}
