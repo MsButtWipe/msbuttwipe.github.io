@@ -33,7 +33,7 @@ const PROJECTS = [
     name: "Super Mario Bros Definitive Edition",
     category: "Definitive Editions",
     repo: "MsButtWipe/Super-Mario-Bros-Definitive-Edition",
-    version: "1.0.0",
+    version: "1.1.0",
     intro: "Super Mario Bros. Remastered with more ways to play it, on more devices.",
     needs: "You need your own original SMB1 NES ROM to play. It isn't included.",
     downloads: [
