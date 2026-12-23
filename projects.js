@@ -1,9 +1,14 @@
 // Every project on the site is listed here. This is the only file to edit when adding one.
 //
-// A download turns into a working button once it has both:
-//   repo  (on the project) the project's GitHub repository, such as "MsButtWipe/my-project"
-//   file  (on the download) the exact name of the file attached to that repository's latest release
+// A download turns into a working button once the project has:
+//   repo     the project's public GitHub repository, such as "MsButtWipe/my-project"
+//   version  the release it comes from. "1.0.0" means the release tagged v1.0.0
+// and the download has:
+//   file     the exact name of the file in that release, with {v} where the version goes
 // Until then it shows as "Not out yet", or "No downloads yet" on the home page.
+//
+// When a newer release has the same files, the buttons move to it by themselves.
+// version is what visitors get if GitHub can't be asked, so update it now and then.
 
 // icon is the name of a drawing in icons.js.
 
@@ -21,5 +26,43 @@ const INTRO = {
 };
 
 const PROJECTS = [
-  { id: "super-mario-bros", icon: "bricks", name: "Super Mario Bros Definitive Edition", category: "Definitive Editions" },
+  {
+    id: "super-mario-bros",
+    icon: "bricks",
+    name: "Super Mario Bros Definitive Edition",
+    category: "Definitive Editions",
+    repo: "MsButtWipe/Super-Mario-Bros-Definitive-Edition",
+    version: "1.0.0",
+    intro: "Super Mario Bros. Remastered with more ways to play it, on more devices.",
+    needs: "You need your own original SMB1 NES ROM to play. It isn't included.",
+    downloads: [
+      { system: "Windows", name: "Windows Installer", file: "SMB-Definitive-Edition-{v}-Windows-Setup.exe" },
+      { system: "Windows", name: "Windows Portable", note: "No install needed", file: "SMB-Definitive-Edition-{v}-Windows-Portable.zip" },
+      { system: "macOS", name: "macOS Installer", file: "SMB-Definitive-Edition-{v}-macOS.dmg" },
+      { system: "macOS", name: "macOS Portable", note: "No install needed", file: "SMB-Definitive-Edition-{v}-macOS-Portable.zip" },
+      { system: "Linux", name: "Linux Installer", file: "SMB-Definitive-Edition-{v}-Linux.run" },
+      { system: "Linux", name: "Linux Portable", note: "No install needed", file: "SMB-Definitive-Edition-{v}-Linux-Portable.tar.gz" },
+      { system: "Android", name: "Android", file: "SMB-Definitive-Edition-{v}-Android.apk" },
+      { system: "iOS", name: "iOS", note: "Xcode project, needs a Mac", file: "SMB-Definitive-Edition-{v}-iOS-Xcode.zip" },
+    ],
+    install: [
+      "Windows: open the installer. If Windows warns about an unknown publisher, choose More info, then Run anyway.",
+      "macOS: open the file and drag the game to Applications. The first time, you may have to allow it in System Settings, under Privacy & Security.",
+      "Linux: run sh followed by the file's name in a terminal, or mark the file as executable and open it.",
+      "Android: open the file and allow installing from your browser.",
+      "Portable versions: unpack the file anywhere and open the game from that folder. Your saves stay there too. On a Mac, follow READ ME.txt first.",
+      "iOS: this is an Xcode project, so making an app out of it needs a Mac. There's a note inside.",
+    ],
+    features: [
+      "Three save slots, and optional accounts that sync each one",
+      "Your import on your other devices, through your own Google Drive or the same Wi-Fi",
+      "Local multiplayer: taking turns, co-op and VS",
+      "Online play by hosting a game and sharing a code",
+      "GameBanana mods inside the game",
+      "Mouse, keyboard, controller and touch controls",
+      "Updates inside the game",
+    ],
+    credits: [["Super Mario Bros. Remastered", "https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public"]],
+    creditsNote: "by JHDev2006 and its contributors, who aren't connected to this edition",
+  },
 ];

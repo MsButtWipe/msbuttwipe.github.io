@@ -2,8 +2,9 @@
 const main = document.getElementById("main");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ready = p => (p.downloads || []).filter(d => p.repo && d.file);
-const status = p => ready(p).length ? ready(p).map(d => d.name).join(", ") : "No downloads yet";
-const link = (p, d) => `https://github.com/${p.repo}/releases/latest/download/${encodeURIComponent(d.file)}`;
+const status = p => ready(p).length ? [...new Set(ready(p).map(d => d.system || d.name))].join(", ") : "No downloads yet";
+const file = (p, d) => d.file.replace("{v}", p.version);
+const link = (p, d) => `https://github.com/${p.repo}/releases/download/v${encodeURIComponent(p.version)}/${encodeURIComponent(file(p, d))}`;
 const items = list => list.map(s => `<li>${esc(s)}</li>`).join("");
 
 const icon = p => `<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[p.icon] || ICONS.wrench}</svg>`;
@@ -17,15 +18,16 @@ const home = () => `<section class="hero"><div class="wrap"><div><h1>${esc(INTRO
 }).join("")}</div>`;
 
 const button = (p, d) => p.repo && d.file
-  ? `<li><a href="${esc(link(p, d))}"><b>${esc(d.name)}</b><span>Download</span></a></li>`
+  ? `<li><a href="${esc(link(p, d))}"><b>${esc(d.name)}</b><span>${esc(d.note || "Download")}</span></a></li>`
   : `<li><div><b>${esc(d.name)}</b><span>Not out yet</span></div></li>`;
 
 const page = p => `<section class="hero small"><div class="wrap"><div><a href="#home">All projects</a><h1>${esc(p.name)}</h1></div>${icon(p)}</div></section><div class="wrap read">
 <p>${esc(p.intro || "There are no downloads for this project yet.")}</p>${p.needs ? `<p>${esc(p.needs)}</p>` : ""}
+${ready(p).length ? `<h2>Downloads</h2><p class="soft">Version ${esc(p.version)}. <a href="https://github.com/${esc(p.repo)}">See the project on GitHub</a></p>` : ""}
 ${p.downloads ? `<ul class="dl" aria-label="Downloads">${p.downloads.map(d => button(p, d)).join("")}</ul>` : ""}
-${p.install ? `<h2>How to install</h2><ol>${items(p.install)}</ol>` : ""}
+${p.install ? `<h2>How to install</h2><ul>${items(p.install)}</ul>` : ""}
 ${p.features ? `<h2>What's different</h2><ul>${items(p.features)}</ul>` : ""}
-${p.credits ? `<h2>Credits</h2><p>Built with ${p.credits.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(", ")}.</p>` : ""}</div>`;
+${p.credits ? `<h2>Credits</h2><p>Built with ${p.credits.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(", ")}${p.creditsNote ? " " + esc(p.creditsNote) : ""}.</p>` : ""}</div>`;
 
 const show = () => {
   const id = location.hash.slice(1);
@@ -49,4 +51,16 @@ addEventListener("keydown", e => { if (e.key === "Escape" && settings.open) { se
 
 addEventListener("hashchange", show);
 show();
+
+// Move the buttons to a newer release, if it has every file. Without an answer from GitHub, they stay as they are.
+for (const p of PROJECTS.filter(p => ready(p).length)) {
+  fetch(`https://api.github.com/repos/${p.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(release => {
+    const version = String(release?.tag_name || "").replace(/^v/, "");
+    if (!version || version === p.version || !release.tag_name.startsWith("v")) return;
+    const names = release.assets.map(x => x.name);
+    if (!ready(p).every(d => names.includes(d.file.replace("{v}", version)))) return;
+    p.version = version;
+    if (location.hash === "#" + p.id) main.innerHTML = page(p);
+  }).catch(() => {});
+}
 }
