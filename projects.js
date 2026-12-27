@@ -10,6 +10,10 @@
 // When a newer release has the same files, the buttons move to it by themselves.
 // version is what visitors get if GitHub can't be asked, so update it now and then.
 
+// play is for a version that runs in the browser: its address, and the notes under its button.
+
+// credits are a name, its address, and the words before and after the name.
+
 // image is the project's own icon, a file in the icons folder.
 // Without one, icon picks a drawing from icons.js by name.
 
@@ -33,9 +37,16 @@ const PROJECTS = [
     name: "Super Mario Bros Definitive Edition",
     category: "Definitive Editions",
     repo: "MsButtWipe/Super-Mario-Bros-Definitive-Edition",
-    version: "1.1.1",
+    version: "1.2.0",
     intro: "Super Mario Bros. Remastered with more ways to play it, on more devices.",
     needs: "You need your own original SMB1 NES ROM to play. It isn't included.",
+    play: {
+      url: "https://msbuttwipe.github.io/Super-Mario-Bros-Definitive-Edition/",
+      notes: [
+        "Nothing to install. You need your own Super Mario Bros. ROM file, which stays in your browser. The first start downloads about 50 MB.",
+        "It works with mouse, keyboard, controller and touch. Your progress is saved in the browser you play in, unless you sign in to an account.",
+      ],
+    },
     downloads: [
       { system: "Windows", name: "Windows Installer", file: "SMB-Definitive-Edition-{v}-Windows-Setup.exe" },
       { system: "Windows", name: "Windows Portable", file: "SMB-Definitive-Edition-{v}-Windows-Portable.zip" },
@@ -55,17 +66,25 @@ const PROJECTS = [
       "iOS: this is an Xcode project, so making an app out of it needs a Mac. There's a note inside.",
     ],
     features: [
-      "Three save slots, and optional accounts that sync each one, with your achievements and your list of mods",
-      "Your import on your other devices, through your own Google Drive or the same Wi-Fi",
-      "Local multiplayer: taking turns, co-op and VS",
-      "Online play by hosting a game and sharing a code",
+      "Super Mario Bros. 35: 35 players, and the last one standing wins. Play alone, online or over Wi-Fi/LAN",
+      "Portal Mario: the games with a portal gun, plus the nine portal levels of mari0",
+      "All Night Nippon with Story, Challenges, Marathon and Race",
+      "Race: up to 8 players and computer players through any level",
+      "Online play with a short code",
+      "Local multiplayer for up to 8 players: taking turns, co-op and VS",
+      "Player profiles, each with its own saves, settings, mods and account",
+      "Optional accounts that sync your saves, your achievements and your list of mods",
+      "Your import on your other devices, through your own Google Drive or the same Wi-Fi/LAN",
+      "Optional spin jump, ground pound and portal gun",
       "GameBanana mods inside the game, which can download in the background",
       "27 modifiers in the pause menu once you finish every level of a game, such as infinite lives, moon gravity and flipped levels",
       "Another character at any time, from the pause menu",
       "Mouse, keyboard, controller and touch controls",
       "Updates inside the game",
     ],
-    credits: [["Super Mario Bros. Remastered", "https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public"]],
-    creditsNote: "by JHDev2006 and its contributors, who aren't connected to this edition",
+    credits: [
+      ["Super Mario Bros. Remastered", "https://github.com/JHDev2006/Super-Mario-Bros.-Remastered-Public", "Built with", "by JHDev2006 and its contributors, who aren't connected to this edition."],
+      ["mari0", "https://github.com/Stabyourself/mari0", "Portal Mario's levels, logo and portals come from", "by Maurice Guégan (Stabyourself), under the MIT License."],
+    ],
   },
 ];

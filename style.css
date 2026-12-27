@@ -44,7 +44,8 @@ a{color:var(--ink)}
 .dl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px}
 .dl a,.dl div{background:var(--card);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:52px;padding:10px 18px;border-radius:12px}
 .dl a{background:var(--ink);color:var(--bg);text-decoration:none}
-.dl a:hover{text-decoration:underline}.dl div,.dl span{font-size:15px}.dl div{color:var(--soft)}.dl b{font-size:17px}
+.dl .wide{grid-column:1/-1;min-height:60px}.dl a:hover{text-decoration:underline}.dl div,.dl span{font-size:15px}.dl div{color:var(--soft)}.dl b{font-size:17px}
+.notes{margin:14px 0 22px}.notes p{margin-bottom:8px}h1:focus{outline:none}
 main ol,main ul:not([class]){padding-left:1.3em;margin:0;max-width:75ch}main ul:not([class]) li+li{margin-top:4px}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:14px}footer p{margin-block:0}
 @media(max-width:600px){.hero .wrap{gap:12px}.hero:not(.small) .wrap{padding-block:20px 0}.hero.small .icon{width:68px}.hero.small img.icon.icon{width:64px}}
