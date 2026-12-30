@@ -1,9 +1,9 @@
 {
 const main = document.getElementById("main");
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const ready = p => (p.downloads || []).filter(d => p.repo && d.file);
+const ready = p => p.paused ? [] : (p.downloads || []).filter(d => p.repo && d.file);
 const systems = p => [...new Set([...(p.play ? ["Browser"] : []), ...ready(p).map(d => d.system || d.name)])];
-const status = p => systems(p).join(", ") || "No downloads yet";
+const status = p => systems(p).join(", ") + (p.paused ? `${p.play ? ". " : ""}Downloads paused` : "") || "No downloads yet";
 const file = (p, d) => d.file.replace("{v}", p.version);
 const link = (p, d) => `https://github.com/${p.repo}/releases/download/v${encodeURIComponent(p.version)}/${encodeURIComponent(file(p, d))}`;
 const items = list => list.map(s => `<li>${esc(s)}</li>`).join("");
@@ -18,9 +18,9 @@ const home = () => `<section class="hero"><div class="wrap"><div><h1>${esc(INTRO
   return list.length ? `<section><h2>${esc(c.name)}</h2><p class="soft">${esc(c.about)}</p><ul class="cards">${list.map(card).join("")}</ul></section>` : "";
 }).join("")}</div>`;
 
-const button = (p, d) => p.repo && d.file
+const button = (p, d) => p.repo && d.file && !p.paused
   ? `<li><a href="${esc(link(p, d))}"><b>${esc(d.name)}</b><span>${esc(d.note || "Download")}</span></a></li>`
-  : `<li><div><b>${esc(d.name)}</b><span>Not out yet</span></div></li>`;
+  : `<li><div><b>${esc(d.name)}</b><span>${p.paused ? "Paused" : "Not out yet"}</span></div></li>`;
 
 const play = p => `<h2>Play or download</h2><div class="dl"><a class="wide" href="${esc(p.play.url)}" target="_blank" rel="noopener"><b>Play in browser</b><span>Opens in a new tab</span></a></div>
 <div class="notes">${p.play.notes.map(n => `<p>${esc(n)}</p>`).join("")}</div>`;
@@ -28,6 +28,7 @@ const play = p => `<h2>Play or download</h2><div class="dl"><a class="wide" href
 const page = p => `<section class="hero small"><div class="wrap"><div><a href="#home">All projects</a><h1>${esc(p.name)}</h1></div>${icon(p)}</div></section><div class="wrap read">
 <p>${esc(p.intro || "There are no downloads for this project yet.")}</p>${p.needs ? `<p>${esc(p.needs)}</p>` : ""}
 ${p.play ? play(p) : ""}
+${p.paused ? `<p class="paused" role="status">${esc(p.paused)}</p>` : ""}
 ${ready(p).length ? `${p.play ? "" : "<h2>Downloads</h2>"}<p class="soft">Version ${esc(p.version)}. <a href="https://github.com/${esc(p.repo)}">See the project on GitHub</a></p>` : ""}
 ${p.downloads ? `<ul class="dl" aria-label="Downloads">${p.downloads.map(d => button(p, d)).join("")}</ul>` : ""}
 ${p.install ? `<h2>How to install</h2><ul>${items(p.install)}</ul>` : ""}

@@ -93,6 +93,7 @@ const PROJECTS = [
     name: "Super Mario Bros 2 Definitive Edition",
     category: "Definitive Editions",
     repo: "MsButtWipe/Super-Mario-Bros-2-Definitive-Edition",
+    paused: "Downloads are paused for now.", // Remove this line to turn the downloads back on
     version: "1.0.0",
     intro: "The original Super Mario Bros. 2 in widescreen, in three styles, with co-op and online play.",
     needs: "You need your own Super Mario Bros. 2 (USA) NES ROM to play. It isn't included.",
